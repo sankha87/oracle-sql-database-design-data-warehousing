@@ -19,6 +19,14 @@ reporting using Tableau.
 - Developed five Tableau visualisations to analyse train
   punctuality, delays, operator performance and weather impacts.
 
+## Star Schema Design
+
+The data warehouse consists of one central fact table
+(FactTrainJourney) and four dimension tables:
+DimDate, DimOperator, DimWeather and DimRoute.
+
+![Star Schema Diagram](star_schema.png)
+
 ## Technologies Used
 
 - Oracle SQL
