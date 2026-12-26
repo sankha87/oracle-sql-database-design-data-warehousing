@@ -1,0 +1,11 @@
+WEATHER_ID,WEATHER_CONDITION,AVG_TEMPERATURE_C,PRECIPITATION_MM,WEATHER_IMPACT
+1,Sunny,22.5,0,Low
+2,Rainy,15.2,12.5,Medium
+3,Heavy Rain,13,30.4,High
+4,Cloudy,18.1,1.2,Low
+5,Storm,10.5,45,High
+6,Snow,-2.3,20,High
+7,Fog,7.8,0.5,Medium
+8,Windy,12.6,0,Medium
+9,Drizzle,16.4,4.1,Low
+10,Thunderstorm,11.2,38.7,High
