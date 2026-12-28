@@ -2,12 +2,11 @@
 
 ## Project Overview
 
-This project was developed as part of the MSc Data Science
-programme at Kingston University London.
+This project was developed as part of the MSc Data Science programme at Kingston University London.
 
-It demonstrates dimensional data modelling, data warehousing
-using Oracle SQL and Oracle APEX, and business intelligence
-reporting using Tableau.
+It demonstrates dimensional data modelling, data warehousing using Oracle SQL and Oracle APEX, SQL-based analytical reporting, and business intelligence visualisation using Tableau.
+
+The project focuses on analysing railway punctuality, journey delays, route performance, operator performance and weather conditions.
 
 ## Key Features
 
@@ -16,16 +15,104 @@ reporting using Tableau.
 - Defined primary and foreign key relationships.
 - Validated the database design using sample records.
 - Worked with 206,833 railway records and 366 weather records.
-- Developed five Tableau visualisations to analyse train
-  punctuality, delays, operator performance and weather impacts.
+- Developed 10 SQL analytical queries for train punctuality analysis.
+- Applied SQL joins, aggregation, grouping and analytical techniques.
+- Developed five Tableau visualisations to analyse train punctuality, delays, operator performance and weather impacts.
 
 ## Star Schema Design
 
-The data warehouse consists of one central fact table
-(FactTrainJourney) and four dimension tables:
-DimDate, DimOperator, DimWeather and DimRoute.
+The data warehouse consists of one central fact table (FactTrainJourney) and four dimension tables:
+
+| Table | Type | Description |
+|---|---|---|
+| FactTrainJourney | Fact | Train journey and delay information |
+| DimDate | Dimension | Date-related attributes |
+| DimOperator | Dimension | Railway operator information |
+| DimRoute | Dimension | Railway route information |
+| DimWeather | Dimension | Weather-related attributes |
 
 ![Star Schema Diagram](star_schema.png)
+
+## Dataset
+
+The project used:
+
+- 206,833 railway records
+- 366 weather records
+
+Sample records exported from Oracle APEX are available in the [data directory](data/).
+
+## SQL Implementation
+
+The SQL scripts include table creation, primary and foreign key constraints, and analytical queries.
+
+| SQL Script | Description |
+|---|---|
+| [01_dimdate.sql](sql/01_dimdate.sql) | Date dimension table |
+| [02_dimoperator.sql](sql/02_dimoperator.sql) | Operator dimension table |
+| [03_dimroute.sql](sql/03_dimroute.sql) | Route dimension table |
+| [04_dimweather.sql](sql/04_dimweather.sql) | Weather dimension table |
+| [05_facttrainjourney.sql](sql/05_facttrainjourney.sql) | Fact table and foreign key constraints |
+| [06_analytical_queries.sql](sql/06_analytical_queries.sql) | SQL analytical queries |
+
+## SQL Analytical Queries and Results
+
+Ten analytical queries were developed to explore train punctuality and journey delays across multiple dimensions.
+
+| No. | Analysis | Results |
+|---|---|---|
+| 01 | Total journey and delay statistics | [View Results](screenshots/01_total_journey_delay_statistics.png) |
+| 02 | Route delay analysis | [View Results](screenshots/02_route_delay_analysis.png) |
+| 03 | Operator delay analysis | [View Results](screenshots/03_operator_delay_analysis.png) |
+| 04 | Weather delay analysis | [View Results](screenshots/04_weather_delay_analysis.png) |
+| 05 | Monthly delay analysis | [View Results](screenshots/05_monthly_delay_analysis.png) |
+| 06 | Day-of-week delay analysis | [View Results](screenshots/06_day_of_week_delay_analysis.png) |
+| 07 | Delay severity analysis | [View Results](screenshots/07_delay_severity_analysis.png) |
+| 08 | Route delay ranking | [View Results](screenshots/08_route_delay_ranking.png) |
+| 09 | Delay percentage analysis | [View Results](screenshots/09_delay_percentage_analysis.png) |
+| 10 | Multidimensional journey analysis | [View Results](screenshots/10_multidimensional_journey_analysis.png) |
+
+### Sample SQL Analysis Results
+
+#### Route Delay Analysis
+
+![Route Delay Analysis](screenshots/02_route_delay_analysis.png)
+
+#### Operator Delay Analysis
+
+![Operator Delay Analysis](screenshots/03_operator_delay_analysis.png)
+
+#### Weather Delay Analysis
+
+![Weather Delay Analysis](screenshots/04_weather_delay_analysis.png)
+
+## Tableau Visualisation
+
+Five Tableau visualisations were developed using the source railway and weather datasets to explore train punctuality, journey delays, operator performance and weather impacts.
+
+## Repository Structure
+
+```text
+train-punctuality-data-warehouse/
+├── data/
+│   ├── README.md
+│   ├── dimdate.csv
+│   ├── dimoperator.csv
+│   ├── dimroute.csv
+│   ├── dimweather.csv
+│   └── facttrainjourney.csv
+├── screenshots/
+│   └── SQL analytical query results
+├── sql/
+│   ├── 01_dimdate.sql
+│   ├── 02_dimoperator.sql
+│   ├── 03_dimroute.sql
+│   ├── 04_dimweather.sql
+│   ├── 05_facttrainjourney.sql
+│   └── 06_analytical_queries.sql
+├── star_schema.png
+└── README.md
+```
 
 ## Technologies Used
 
@@ -35,9 +122,27 @@ DimDate, DimOperator, DimWeather and DimRoute.
 - Dimensional Data Modelling
 - Data Warehousing
 - Business Intelligence
+- CSV Data
+
+## Skills Demonstrated
+
+- Relational database design
+- Star-schema modelling
+- Primary and foreign key constraints
+- SQL joins and aggregations
+- Multidimensional data analysis
+- Data validation
+- Analytical reporting
+- Business intelligence and data visualisation
 
 ## Implementation Note
 
-The Oracle database was validated using sample records.
-Tableau visualisations were developed using the source
-railway and weather datasets.
+The Oracle database was validated using sample records. The SQL analytical queries demonstrate the analytical capabilities of the data warehouse.
+
+Tableau visualisations were developed using the source railway and weather datasets.
+
+## Author
+
+Sankhadeep Pujaru
+
+MSc Data Science | Kingston University London
