@@ -1,10 +1,11 @@
+
 # Train Punctuality Data Warehouse
 
 ## Project Overview
 
 This project was developed as part of the MSc Data Science programme at Kingston University London.
 
-It demonstrates dimensional data modelling, data warehousing using Oracle SQL and Oracle APEX, SQL-based analytical reporting, and business intelligence visualisation using Tableau.
+It demonstrates dimensional data modelling, data warehousing using Oracle SQL and Oracle APEX, SQL-based analytical reporting, and interactive business intelligence dashboard development using Tableau.
 
 The project focuses on analysing railway punctuality, journey delays, route performance, operator performance and weather conditions.
 
@@ -17,7 +18,9 @@ The project focuses on analysing railway punctuality, journey delays, route perf
 - Worked with 206,833 railway records and 366 weather records.
 - Developed 10 SQL analytical queries for train punctuality analysis.
 - Applied SQL joins, aggregation, grouping and analytical techniques.
-- Developed five Tableau visualisations to analyse train punctuality, delays, operator performance and weather impacts.
+- Developed six Tableau visualisations to explore railway punctuality and delay patterns.
+- Designed an interactive Tableau dashboard with four key performance indicators (KPIs).
+- Implemented an operator filter for interactive data exploration.
 
 ## Star Schema Design
 
@@ -86,9 +89,66 @@ Ten analytical queries were developed to explore train punctuality and journey d
 
 ![Weather Delay Analysis](screenshots/04_weather_delay_analysis.png)
 
-## Tableau Visualisation
+## Tableau Dashboard
 
-Five Tableau visualisations were developed using the source railway and weather datasets to explore train punctuality, journey delays, operator performance and weather impacts.
+An interactive business intelligence dashboard titled **Rail Punctuality & Weather Analysis** was developed using the source railway and weather datasets.
+
+The dashboard provides an overview of railway punctuality, delay severity, seasonal trends, weather conditions and operator performance.
+
+### Dashboard Preview
+
+![Rail Punctuality and Weather Analysis Dashboard](tableau/rail_punctuality_dashboard.png)
+
+### Key Performance Indicators (KPIs)
+
+| KPI | Value |
+|---|---:|
+| Total Train Records | 206,833 |
+| Average Train Delay | 6.78 minutes |
+| On-Time Percentage | 37.06% |
+| Severe Delay Percentage | 0.58% |
+
+### Dashboard Visualisations
+
+| Visualisation | Purpose |
+|---|---|
+| Monthly Average Train Delay | Identifies monthly trends and seasonal variations in train delays |
+| Train Delay Distribution | Examines the distribution of journeys across delay severity categories |
+| Average Delay by Weather Condition | Compares average delays under different weather conditions |
+| Temperature vs Train Delay | Explores the relationship between average temperature and train delays |
+| Average Delay by Origin Station | Compares average delays across origin stations |
+| Train Delay by Operator and Weather | Uses a heatmap to compare operator performance under different weather conditions |
+
+### Interactive Features
+
+- Operator-based filtering
+- KPI summary cards
+- Interactive charts and tooltips
+- Colour-coded delay severity categories
+- Operator and weather performance heatmap
+
+### Tableau Workbook
+
+The packaged Tableau workbook can be downloaded and opened using Tableau Public or Tableau Desktop.
+
+- [Download Tableau Packaged Workbook (.twbx)](tableau/Rail_Punctuality_Analysis.twbx)
+- [View Dashboard Image](tableau/rail_punctuality_dashboard.png)
+
+## Key Analytical Findings
+
+Based on the Tableau dashboard:
+
+- The analysis covers 206,833 railway records.
+- The overall average train delay was 6.78 minutes.
+- Approximately 37.06% of train records were classified as on time.
+- Approximately 49.04% of train records fell within the 0–15 minute delay category, excluding on-time records.
+- Approximately 13.32% fell within the 15–30 minute delay category.
+- Severe delays accounted for approximately 0.58% of train records.
+- December recorded the highest monthly average delay, at approximately 20 minutes.
+- Heatwave conditions were associated with the highest average delay among the weather categories.
+- Average delays across origin stations were relatively consistent.
+
+These findings describe patterns within the analysed dataset. They do not establish a causal relationship between weather conditions and railway delays.
 
 ## Repository Structure
 
@@ -110,6 +170,9 @@ train-punctuality-data-warehouse/
 │   ├── 04_dimweather.sql
 │   ├── 05_facttrainjourney.sql
 │   └── 06_analytical_queries.sql
+├── tableau/
+│   ├── Rail_Punctuality_Analysis.twbx
+│   └── rail_punctuality_dashboard.png
 ├── star_schema.png
 └── README.md
 ```
@@ -134,12 +197,18 @@ train-punctuality-data-warehouse/
 - Data validation
 - Analytical reporting
 - Business intelligence and data visualisation
+- Interactive dashboard development
+- KPI development and reporting
+- Exploratory data analysis
+- Data storytelling
 
 ## Implementation Note
 
 The Oracle database was validated using sample records. The SQL analytical queries demonstrate the analytical capabilities of the data warehouse.
 
-Tableau visualisations were developed using the source railway and weather datasets.
+The Tableau dashboard was developed using the source railway and weather datasets rather than the sample records stored in Oracle APEX.
+
+Consequently, the sample SQL query results and the Tableau dashboard statistics represent different data volumes and are not directly comparable.
 
 ## Author
 
